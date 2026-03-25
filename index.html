@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUDO ONLINE | Pro 2-Player</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="overlay" id="overlay">
+        <div class="modal">
+            <h1>Create or Join Game</h1>
+            <input type="text" id="game-id-input" placeholder="Enter Game ID (e.g., LUDO-123)">
+            <button id="join-btn">Join / Create Game</button>
+            <p id="room-status" style="margin-top: 10px; color: #aaa;"></p>
+        </div>
+    </div>
+
+    <div id="game-header">
+        <div class="logo">LUDO PRO</div>
+        <div class="status-badge" id="player-indicator">Waiting...</div>
+    </div>
+
+    <div id="game-container">
+        <svg id="ludo-board" viewBox="0 0 1000 1000">
+            <defs>
+                <pattern id="grid" width="66.67" height="66.67" patternUnits="userSpaceOnUse">
+                  <path d="M 66.67 0 L 0 0 0 66.67" fill="none" stroke="#ccc" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="1000" height="1000" fill="white"/>
+            <rect width="1000" height="1000" fill="url(#grid)" />
+
+            <rect x="0" y="0" width="400" height="400" fill="#f44336" rx="20"/>
+            <rect x="40" y="40" width="320" height="320" fill="white" rx="15"/>
+            <circle cx="120" cy="120" r="40" fill="#f44336" />
+            <circle cx="280" cy="120" r="40" fill="#f44336" />
+            <circle cx="120" cy="280" r="40" fill="#f44336" />
+            <circle cx="280" cy="280" r="40" fill="#f44336" />
+
+            <rect x="600" y="0" width="400" height="400" fill="#4caf50" rx="20"/>
+            <rect x="640" y="40" width="320" height="320" fill="white" rx="15"/>
+            <rect x="600" y="600" width="400" height="400" fill="#ffeb3b" rx="20"/>
+            <rect x="640" y="640" width="320" height="320" fill="white" rx="15"/>
+            <rect x="0" y="600" width="400" height="400" fill="#2196f3" rx="20"/>
+            <rect x="40" y="640" width="320" height="320" fill="white" rx="15"/>
+            <polygon points="100,433.34 116.67,416.67 150,416.67 133.34,433.34 150,450 116.67,450" fill="#4caf50" /> <rect x="66.67" y="400" width="333.33" height="66.67" fill="#f44336"/> <rect x="600" y="66.67" width="66.67" height="333.33" fill="#4caf50"/> <rect x="600" y="533.34" width="333.33" height="66.67" fill="#ffeb3b"/> <rect x="333.34" y="600" width="66.67" height="333.33" fill="#2196f3"/> <rect x="400" y="466.67" width="66.67" height="66.67" fill="black"/> <circle id="pawn-red-1" cx="200" cy="200" r="30" fill="#b71c1c" class="pawn red-pawn active-pawn" />
+            <circle id="pawn-red-2" cx="200" cy="200" r="30" fill="#b71c1c" class="pawn red-pawn active-pawn" />
+
+            <circle id="pawn-green-1" cx="800" cy="200" r="30" fill="#1b5e20" class="pawn green-pawn active-pawn" />
+            <circle id="pawn-green-2" cx="800" cy="200" r="30" fill="#1b5e20" class="pawn green-pawn active-pawn" />
+
+            <circle id="move-highlight" r="20" fill="none" stroke="#ffd700" stroke-width="5" display="none" />
+        </svg>
+
+        <div id="dice-container">
+            <div id="dice-p1" class="dice red-dice rolling-ready">
+                ⚀
+            </div>
+            <div id="dice-p2" class="dice green-dice rolling-ready">
+                ⚀
+            </div>
+        </div>
+
+        <div class="chat-panel">
+            <h3>GAME CHAT</h3>
+            <div id="chat-messages"></div>
+            <input type="text" id="chat-input" placeholder="Type message...">
+        </div>
+    </div>
+
+    <div id="victory-overlay" class="overlay" display="none">
+        <div class="modal">
+            <h1 class="victory-text">Victory</h1>
+            <p id="winner-text"></p>
+            <button onclick="window.location.reload()">Back to Lobby</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
